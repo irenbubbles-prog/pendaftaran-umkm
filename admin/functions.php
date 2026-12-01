@@ -38,11 +38,18 @@ function check_csrf() {
 }
 
 function admin_api($method, $path = '', $body = null) {
-    $adminKey = getenv('SUPABASE_ADMIN_KEY') ?: '';
+    $localConfigFile = __DIR__ . '/../config/local.php';
 
-    if ($adminKey === '') {
-        throw new RuntimeException('SUPABASE_ADMIN_KEY belum diatur di Vercel.');
-    }
+$localConfig = file_exists($localConfigFile)
+    ? require $localConfigFile
+    : [];
+
+$adminKey = getenv('SUPABASE_ADMIN_KEY')
+    ?: ($localConfig['SUPABASE_ADMIN_KEY'] ?? '');
+
+if ($adminKey === '') {
+    throw new RuntimeException('SUPABASE_ADMIN_KEY belum diatur.');
+}
 
     $url = rtrim(SUPABASE_URL, '/') .
         '/rest/v1/pendaftaran_umkm' . $path;

@@ -1,3 +1,4 @@
+
 <?php
 require_once __DIR__ . '/functions.php';
 
@@ -8,14 +9,22 @@ if (!empty($_SESSION['admin_login'])) {
 
 $error = '';
 
+$localConfigFile = __DIR__ . '/../config/local.php';
+$localConfig = file_exists($localConfigFile)
+    ? require $localConfigFile
+    : [];
+
+$adminUsername = getenv('ADMIN_USERNAME')
+    ?: ($localConfig['ADMIN_USERNAME'] ?? '');
+
+$adminPassword = getenv('ADMIN_PASSWORD')
+    ?: ($localConfig['ADMIN_PASSWORD'] ?? '');
+
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     check_csrf();
 
     $username = trim($_POST['username'] ?? '');
     $password = $_POST['password'] ?? '';
-
-    $adminUsername = getenv('ADMIN_USERNAME') ?: '';
-    $adminPassword = getenv('ADMIN_PASSWORD') ?: '';
 
     if (
         $adminUsername !== '' &&
@@ -38,12 +47,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login Admin UMKM</title>
+    <title>Login Admin | Supporter Repreneur</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body class="login-body">
     <div class="login-card">
-        <h1>Admin UMKM</h1>
+        <div class="login-brand">
+            <img src="../assets/logo-supporter.jpeg" alt="Logo Supporter Repreneur">
+            <h1>SUPPORTER REPRENEUR</h1>
+        </div>
         <p>Silakan masuk untuk mengelola data pendaftar.</p>
 
         <?php if ($error): ?>

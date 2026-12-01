@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Form Pendaftaran UMKM</title>
+    <title>Pendaftaran UMKM | Supporter Repreneur</title>
     <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
@@ -13,8 +13,8 @@
     <header class="header">
         <div class="container">
             <div class="logo">
-                <div class="logo-icon">U</div>
-                <span>UMKM<span class="highlight"> Indonesia</span></span>
+                <img src="assets/logo-supporter.jpeg" alt="Logo Supporter Repreneur" class="site-logo">
+                <span>SUPPORTER <strong>REPRENEUR</strong></span>
             </div>
         </div>
     </header>

@@ -28,13 +28,16 @@ try {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Data Pendaftar</title>
+    <title>Data Pendaftar | Supporter Repreneur</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <div class="layout">
     <aside class="sidebar">
-        <h2>Admin UMKM</h2>
+        <div class="admin-brand">
+            <img src="../assets/logo-supporter.jpeg" alt="Logo Supporter Repreneur">
+            <div><strong>SUPPORTER</strong><span>REPRENEUR</span></div>
+        </div>
         <a href="index.php">Dashboard</a>
         <a class="active" href="data.php">Data Pendaftar</a>
         <form action="logout.php" method="POST">

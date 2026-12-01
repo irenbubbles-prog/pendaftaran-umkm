@@ -20,13 +20,10 @@ try {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashboard Admin UMKM</title>
+    <title>Dashboard | Supporter Repreneur</title>
 
     <link rel="stylesheet" href="style.css">
 
-    <style>
-
-</style>
 </head>
 
 <body>
@@ -34,7 +31,10 @@ try {
 <div class="dashboard">
 
     <aside class="sidebar">
-        <h2>Admin UMKM</h2>
+        <div class="admin-brand">
+            <img src="../assets/logo-supporter.jpeg" alt="Logo Supporter Repreneur">
+            <div><strong>SUPPORTER</strong><span>REPRENEUR</span></div>
+        </div>
         <p>Panel Pengelolaan Pendaftaran</p>
 
         <a href="index.php" class="active">Dashboard</a>
