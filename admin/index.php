@@ -1,118 +1,300 @@
 
 <?php
-session_start();
+require_once __DIR__ . '/functions.php';
 
-if (!isset($_SESSION['admin_login'])) {
-    header('Location: login.php');
-    exit;
+require_admin();
+
+// Mengambil data pendaftar dari Supabase
+try {
+    $data = admin_api('GET', '?select=*&order=created_at.desc');
+    $totalPendaftar = count($data);
+    $pendaftarTerbaru = array_slice($data, 0, 5);
+    $error = '';
+} catch (Throwable $e) {
+    $data = [];
+    $totalPendaftar = 0;
+    $pendaftarTerbaru = [];
+    $error = $e->getMessage();
 }
 ?>
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Dashboard Admin UMKM</title>
-<style>
-* { box-sizing: border-box; }
-body {
-    margin: 0;
-    font-family: Arial, sans-serif;
-    background: #f4f6fb;
-    color: #27334a;
-}
-.sidebar {
-    position: fixed;
-    width: 230px;
-    height: 100vh;
-    background: #263c68;
-    color: white;
-    padding: 25px 18px;
-}
-.sidebar h2 { font-size: 21px; }
-.sidebar a {
-    display: block;
-    color: white;
-    text-decoration: none;
-    padding: 13px;
-    margin-top: 12px;
-    border-radius: 7px;
-}
-.sidebar a.active, .sidebar a:hover {
-    background: #405b91;
-}
-main {
-    margin-left: 230px;
-    padding: 30px;
-}
-.header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 12px;
-}
-.header h1 { margin: 0; }
-.card {
-    margin-top: 25px;
-    background: white;
-    padding: 25px;
-    border-radius: 12px;
-    box-shadow: 0 3px 15px #00000008;
-}
-.stat {
-    font-size: 30px;
-    font-weight: bold;
-    color: #3157a4;
-}
-table {
-    width: 100%;
-    border-collapse: collapse;
-    margin-top: 20px;
-}
-th, td {
-    padding: 14px;
-    border-bottom: 1px solid #eee;
-    text-align: left;
-}
-th { background: #f5f7fb; }
-@media(max-width:700px) {
-    .sidebar { width: 100%; height: auto; position: static; }
-    main { margin-left: 0; padding: 18px; }
-}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Admin UMKM</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f6fb;
+            color: #263247;
+        }
+
+        .dashboard {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 245px;
+            background: #183b72;
+            color: white;
+            padding: 28px 20px;
+            flex-shrink: 0;
+        }
+
+        .sidebar h2 {
+            margin: 0 0 8px;
+            font-size: 22px;
+        }
+
+        .sidebar p {
+            color: #cbd8ed;
+            font-size: 13px;
+            margin-bottom: 35px;
+        }
+
+        .sidebar a {
+            display: block;
+            padding: 13px 15px;
+            margin-bottom: 8px;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+        }
+
+        .sidebar a:hover,
+        .sidebar a.active {
+            background: #315b99;
+        }
+
+        .main {
+            flex: 1;
+            padding: 35px;
+            min-width: 0;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 27px;
+        }
+
+        .header p {
+            color: #718096;
+            margin-bottom: 0;
+        }
+
+        .logout-form {
+            margin: 0;
+        }
+
+        .logout-btn {
+            border: none;
+            background: #e74c3c;
+            color: white;
+            padding: 11px 18px;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,.04);
+        }
+
+        .stat-card p {
+            color: #718096;
+            margin: 0 0 12px;
+        }
+
+        .stat-card h2 {
+            color: #183b72;
+            font-size: 32px;
+            margin: 0;
+        }
+
+        .content-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,.04);
+            overflow-x: auto;
+        }
+
+        .content-card h2 {
+            margin-top: 0;
+            font-size: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 600px;
+        }
+
+        th, td {
+            text-align: left;
+            padding: 14px;
+            border-bottom: 1px solid #edf0f5;
+            font-size: 14px;
+        }
+
+        th {
+            color: #52627a;
+            background: #f8faff;
+        }
+
+        .action-link {
+            color: #2459a6;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .alert {
+            background: #fff0f0;
+            color: #b42318;
+            padding: 14px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .empty {
+            color: #718096;
+            padding: 20px 0;
+        }
+
+        @media (max-width: 700px) {
+            .dashboard {
+                display: block;
+            }
+
+            .sidebar {
+                width: 100%;
+            }
+
+            .main {
+                padding: 20px 15px;
+            }
+
+            .header {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+        }
+    </style>
 </head>
+
 <body>
 
-<aside class="sidebar">
-    <h2>Admin UMKM</h2>
-    <a href="index.php" class="active">Dashboard</a>
-    <a href="data.php">Data Pendaftar</a>
-    <a href="logout.php">Logout</a>
-</aside>
+<div class="dashboard">
 
-<main>
-    <div class="header">
-        <h1>Dashboard</h1>
-        <p>Panel Admin Pendaftaran UMKM</p>
-    </div>
+    <aside class="sidebar">
+        <h2>Admin UMKM</h2>
+        <p>Panel Pengelolaan Pendaftaran</p>
 
-    <div class="card">
-        <h3>Selamat Datang, Admin!</h3>
-        <p>Kelola data pendaftaran UMKM melalui halaman ini.</p>
-    </div>
+        <a href="index.php" class="active">Dashboard</a>
+        <a href="data.php">Data Pendaftar</a>
 
-    <div class="card">
-        <h3>Total Pendaftar UMKM</h3>
-        <div class="stat">-</div>
-        <p>Jumlah data akan ditampilkan setelah database dihubungkan.</p>
-    </div>
+        <form action="logout.php" method="POST" class="logout-form">
+            <input type="hidden" name="csrf_token"
+                   value="<?= e(csrf_token()) ?>">
 
-    <div class="card">
-        <h3>Data Pendaftar Terbaru</h3>
-        <p>Data pendaftar akan ditampilkan di bagian ini.</p>
-    </div>
-</main>
+            <button type="submit" class="logout-btn">
+                Keluar
+            </button>
+        </form>
+    </aside>
+
+    <main class="main">
+
+        <div class="header">
+            <div>
+                <h1>Dashboard</h1>
+                <p>Selamat datang di panel admin pendaftaran UMKM.</p>
+            </div>
+        </div>
+
+        <?php if ($error !== ''): ?>
+            <div class="alert">
+                Gagal mengambil data: <?= e($error) ?>
+            </div>
+        <?php endif; ?>
+
+        <div class="stats">
+            <div class="stat-card">
+                <p>Total Pendaftar UMKM</p>
+                <h2><?= e($totalPendaftar) ?></h2>
+            </div>
+        </div>
+
+        <section class="content-card">
+            <h2>5 Pendaftar Terbaru</h2>
+
+            <?php if (empty($pendaftarTerbaru)): ?>
+
+                <p class="empty">Belum ada data pendaftar.</p>
+
+            <?php else: ?>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>No.</th>
+                            <th>Nama Pemilik</th>
+                            <th>Nama Usaha</th>
+                            <th>WhatsApp</th>
+                            <th>Detail</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <?php foreach ($pendaftarTerbaru as $index => $row): ?>
+                            <tr>
+                                <td><?= $index + 1 ?></td>
+                                <td><?= e($row['nama_pemilik'] ?? '') ?></td>
+                                <td><?= e($row['nama_usaha'] ?? '') ?></td>
+                                <td><?= e($row['whatsapp'] ?? '') ?></td>
+                                <td>
+                                    <a class="action-link"
+                                       href="detail.php?id=<?= urlencode((string)($row['id'] ?? '')) ?>">
+                                        Lihat
+                                    </a>
+                                </td>
+                            </tr>
+                        <?php endforeach; ?>
+                    </tbody>
+                </table>
+
+            <?php endif; ?>
+        </section>
+
+    </main>
+</div>
 
 </body>
 </html>
