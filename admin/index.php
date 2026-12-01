@@ -24,7 +24,7 @@ try {
 
     <link rel="stylesheet" href="style.css">
 
-    
+    <style>
 * {
     box-sizing: border-box;
 }
@@ -321,7 +321,7 @@ body {
         font-size: 13px;
     }
 }
-
+</style>
 </head>
 
 <body>
