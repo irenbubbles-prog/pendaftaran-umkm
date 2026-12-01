@@ -1,0 +1,285 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f4f6fb;
+    color: #26334a;
+}
+
+.sidebar {
+    width: 240px;
+    min-height: 100vh;
+    position: fixed;
+    top: 0;
+    left: 0;
+    padding: 28px 18px;
+    background: #263c68;
+    color: white;
+}
+
+.sidebar h2 {
+    margin: 0 0 35px;
+    font-size: 22px;
+}
+
+.sidebar a,
+.nav-logout {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    margin-bottom: 9px;
+    border: 0;
+    border-radius: 7px;
+    background: transparent;
+    color: white;
+    text-align: left;
+    text-decoration: none;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.sidebar a:hover,
+.sidebar a.active,
+.nav-logout:hover {
+    background: #405b91;
+}
+
+.sidebar form {
+    margin-top: 20px;
+}
+
+.main-content {
+    margin-left: 240px;
+    padding: 35px;
+    min-height: 100vh;
+}
+
+.main-content h1 {
+    margin-top: 0;
+    font-size: 28px;
+}
+
+.muted {
+    color: #7b8494;
+}
+
+.stat-card,
+.panel {
+    margin-top: 25px;
+    padding: 25px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 3px 15px #00000008;
+}
+
+.stat-card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 350px;
+}
+
+.stat-card strong {
+    color: #3157a4;
+    font-size: 38px;
+}
+
+.panel h2 {
+    margin-top: 0;
+}
+
+.table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    margin: 20px 0;
+}
+
+table {
+    width: 100%;
+    min-width: 750px;
+    border-collapse: collapse;
+}
+
+th,
+td {
+    padding: 14px;
+    border-bottom: 1px solid #edf0f5;
+    text-align: left;
+    font-size: 14px;
+}
+
+th {
+    background: #f5f7fb;
+    color: #344565;
+}
+
+tr:hover td {
+    background: #fafbfe;
+}
+
+.btn-primary,
+.btn-secondary,
+.btn-small {
+    display: inline-block;
+    padding: 11px 16px;
+    border: 0;
+    border-radius: 7px;
+    background: #3157a4;
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.btn-secondary {
+    background: #7b8494;
+}
+
+.btn-small {
+    padding: 8px 10px;
+    font-size: 12px;
+}
+
+.btn-small.edit {
+    background: #d18b25;
+}
+
+.btn-small.danger {
+    background: #d94343;
+}
+
+.actions {
+    white-space: nowrap;
+}
+
+.actions form {
+    display: inline;
+}
+
+label {
+    display: block;
+    margin: 17px 0 7px;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+input,
+textarea,
+select {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #dce1ea;
+    border-radius: 7px;
+    font: inherit;
+    background: white;
+}
+
+textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    outline: 2px solid #b8c9eb;
+    border-color: #3157a4;
+}
+
+form .btn-primary {
+    margin-top: 22px;
+}
+
+.search-form {
+    display: flex;
+    gap: 10px;
+    max-width: 650px;
+    margin-top: 25px;
+}
+
+.search-form input {
+    flex: 1;
+}
+
+.detail-list div {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 15px;
+    padding: 15px 0;
+    border-bottom: 1px solid #edf0f5;
+}
+
+.detail-list div:last-child {
+    border-bottom: 0;
+}
+
+.alert {
+    padding: 13px;
+    margin: 15px 0;
+    border-radius: 7px;
+    background: #ffe9e9;
+    color: #a52c2c;
+}
+
+.login-body {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    background: #f4f6fb;
+}
+
+.login-card {
+    width: 100%;
+    max-width: 410px;
+    padding: 35px;
+    background: white;
+    border-radius: 14px;
+    box-shadow: 0 5px 25px #00000012;
+}
+
+.login-card h1 {
+    margin-top: 0;
+    color: #263c68;
+}
+
+.login-card p {
+    color: #7b8494;
+    line-height: 1.5;
+}
+
+.login-card .full {
+    width: 100%;
+    margin-top: 22px;
+}
+
+@media (max-width: 800px) {
+    .sidebar {
+        position: static;
+        width: 100%;
+        min-height: auto;
+    }
+
+    .sidebar h2 {
+        margin-bottom: 15px;
+    }
+
+    .main-content {
+        margin-left: 0;
+        padding: 20px;
+    }
+
+    .detail-list div {
+        grid-template-columns: 1fr;
+        gap: 6px;
+    }
+
+    .search-form {
+        flex-direction: column;
+    }
+}
