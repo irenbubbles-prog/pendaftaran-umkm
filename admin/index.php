@@ -1,10 +1,8 @@
-
 <?php
 require_once __DIR__ . '/functions.php';
 
 require_admin();
 
-// Mengambil data pendaftar dari Supabase
 try {
     $data = admin_api('GET', '?select=*&order=created_at.desc');
     $totalPendaftar = count($data);

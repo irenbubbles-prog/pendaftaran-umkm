@@ -1,7 +1,5 @@
 <?php
-if (headers_sent($file, $line)) {
-    die('OUTPUT SUDAH DIKIRIM DARI: ' . $file . ' BARIS: ' . $line);
-}
+
 if (session_status() !== PHP_SESSION_ACTIVE) {
     session_set_cookie_params([
         'httponly' => true,
